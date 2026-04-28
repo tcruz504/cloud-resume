@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tomas Cruz — Cloud Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tomas Cruz — Cloud Engineer with 10+ years in AWS GovCloud, Azure, Terraform, and serverless automation.">
+
+  <link rel="icon" type="image/png" href="tomascruz.png">
+  <link rel="apple-touch-icon" href="tomascruz.png">
+
+  <meta property="og:title" content="Tomas Cruz — Cloud Engineer">
+  <meta property="og:description" content="AWS · Azure · Terraform · Python · CI/CD · 11 Certifications">
+  <meta property="og:image" content="tomascruz.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tomascruz.info">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tomas Cruz",
+    "jobTitle": "Cloud Engineer",
+    "email": "mailto:lawilsada@gmail.com",
+    "telephone": "+1-504-338-5009",
+    "address": {"@type":"PostalAddress","addressLocality":"Harvey","addressRegion":"LA","postalCode":"70058","addressCountry":"US"},
+    "image": "tomascruz.png",
+    "url": "https://tomascruz.info",
+    "sameAs": ["https://github.com/tcruz504"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design Tokens ───────────────────────────── */
+    :root {
+      --bg:           #060c1a;
+      --surface:      #0a1020;
+      --card:         #0f1728;
+      --card-hover:   #162040;
+      --border:       #1c2d4a;
+      --border-hi:    #2a4080;
+
+      --primary:      #7c3aed;
+      --primary-lt:   #a78bfa;
+      --cyan:         #22d3ee;
+      --cyan-lt:      #67e8f9;
+      --green:        #10b981;
+      --green-lt:     #34d399;
+      --aws:          #FF9900;
+      --azure:        #3b82f6;
+      --azure-lt:     #93c5fd;
+      --hashi:        #c4b5fd;
+
+      --text:         #f1f5f9;
+      --muted:        #8b9dc3;
+      --subtle:       #3d4f6e;
+
+      --grad-text:    linear-gradient(135deg, #a78bfa 20%, #22d3ee 80%);
+      --grad-border:  linear-gradient(135deg, #7c3aed, #22d3ee);
+
+      --radius:       10px;
+      --radius-lg:    16px;
+      --max-w:        1140px;
+      --shadow:       0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    /* ── Base ────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--cyan); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--cyan-lt); }
+
+    /* ── Layout ──────────────────────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--primary-lt);
+      margin-bottom: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--primary-lt);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    /* ── Buttons ─────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(124,58,237,.4);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 36px rgba(124,58,237,.65);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 16px rgba(34,211,238,.1);
+    }
+    .btn-outline:hover {
+      background: rgba(34,211,238,.08);
+      box-shadow: 0 0 28px rgba(34,211,238,.3);
+      transform: translateY(-2px);
+      color: var(--cyan-lt);
+    }
+
+    /* ── Nav ─────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6,12,26,.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+      flex: 1;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+    }
+
+    /* ── Hero ────────────────────────────────────── */
+    #hero {
+      padding: 120px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -150px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(124,58,237,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -50px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(34,211,238,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-eyebrow::before { content: '>'; color: var(--primary-lt); }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 4.75rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.0;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .hero-summary {
+      font-size: .975rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      font-size: .8rem;
+      transition: border-color .2s, color .2s;
+    }
+    .chip:hover { border-color: var(--border-hi); color: var(--text); text-decoration: none; }
+    .chip svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Portrait */
+    .hero-portrait {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-glow {
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c3aed, #22d3ee, #a78bfa, #7c3aed);
+      opacity: .4;
+      filter: blur(28px);
+      animation: spin 10s linear infinite;
+    }
+
+    .portrait-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c3aed, #22d3ee, #a78bfa, #7c3aed);
+      z-index: 0;
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .portrait-img {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+      border: 5px solid var(--bg);
+    }
+    .portrait-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .open-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 8px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--green);
+      color: var(--green-lt);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      box-shadow: 0 0 20px rgba(16,185,129,.25);
+    }
+
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,.5); }
+      50%       { opacity: .7; box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+    }
+
+    /* ── Stats ───────────────────────────────────── */
+    #stats {
+      padding: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      padding: 36px 0;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    /* ── Tags ────────────────────────────────────── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: .78rem;
+      font-weight: 500;
+      border: 1px solid;
+    }
+    .tag-default { background: rgba(167,139,250,.1);  color: var(--primary-lt); border-color: rgba(167,139,250,.25); }
+    .tag-aws     { background: rgba(255,153,0,.1);    color: var(--aws);         border-color: rgba(255,153,0,.22); }
+    .tag-azure   { background: rgba(59,130,246,.1);   color: var(--azure-lt);    border-color: rgba(59,130,246,.22); }
+    .tag-neutral { background: rgba(139,157,195,.07); color: var(--muted);       border-color: var(--border); }
+    .tag-cyan    { background: rgba(34,211,238,.1);   color: var(--cyan);        border-color: rgba(34,211,238,.22); }
+    .tag-list    { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ── Skills ──────────────────────────────────── */
+    #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .skill-card:hover { border-color: var(--border-hi); box-shadow: var(--shadow); }
+
+    .skill-cat {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--primary-lt);
+      margin-bottom: 12px;
+    }
+
+    /* Competencies */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .comp-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .88rem;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .comp-item:hover { border-color: var(--border-hi); color: var(--text); }
+    .comp-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-lt);
+      flex-shrink: 0;
+    }
+
+    /* ── Certifications ──────────────────────────── */
+    .certs-block { margin-bottom: 36px; }
+
+    .vendor-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+    }
+
+    .vendor-badge {
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+    .vb-aws   { background: rgba(255,153,0,.2);    color: var(--aws); }
+    .vb-azure { background: rgba(59,130,246,.2);   color: var(--azure-lt); }
+    .vb-hashi { background: rgba(196,181,253,.2);  color: var(--hashi); }
+
+    .cert-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cert-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .cert-pill:hover { transform: translateY(-2px); }
+
+    a.cert-pill { color: var(--text); }
+    a.cert-pill:hover { text-decoration: none; }
+    .cert-pill.cp-aws   { border-left: 3px solid var(--aws); }
+    .cert-pill.cp-aws:hover   { box-shadow: -3px 0 18px rgba(255,153,0,.2), var(--shadow); border-color: rgba(255,153,0,.4); }
+    .cert-pill.cp-azure { border-left: 3px solid var(--azure); }
+    .cert-pill.cp-azure:hover { box-shadow: -3px 0 18px rgba(59,130,246,.2), var(--shadow); border-color: rgba(59,130,246,.4); }
+    .cert-pill.cp-hashi { border-left: 3px solid var(--hashi); }
+    .cert-pill.cp-hashi:hover { box-shadow: -3px 0 18px rgba(196,181,253,.2), var(--shadow); border-color: rgba(196,181,253,.4); }
+
+    .cert-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .ci-aws   { background: rgba(255,153,0,.18);   color: var(--aws); }
+    .ci-azure { background: rgba(59,130,246,.18);  color: var(--azure-lt); }
+    .ci-hashi { background: rgba(196,181,253,.18); color: var(--hashi); }
+
+    /* ── Experience ──────────────────────────────── */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--cyan), transparent);
+    }
+
+    .tl-item { position: relative; padding-bottom: 52px; }
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -37px; top: 8px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--primary);
+      box-shadow: 0 0 14px rgba(124,58,237,.7);
+      z-index: 1;
+    }
+    .tl-item:first-child .tl-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(34,211,238,.7);
+    }
+
+    .tl-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tl-role    { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .tl-company { font-size: .88rem; color: var(--primary-lt); font-weight: 500; margin-bottom: 14px; }
+
+    .tl-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .76rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .tl-bullets li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+    .tl-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-size: .78rem;
+      top: 2px;
+    }
+
+    /* ── Projects ────────────────────────────────── */
+    #projects { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-border);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .project-card:hover {
+      border-color: var(--border-hi);
+      box-shadow: var(--shadow), 0 0 40px rgba(124,58,237,.1);
+      transform: translateY(-4px);
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-num  { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--primary-lt); opacity: .5; }
+    .project-name { font-size: .975rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .project-desc { font-size: .865rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ── Education ───────────────────────────────── */
+    .edu-card {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 620px;
+    }
+
+    .edu-icon {
+      width: 60px; height: 60px;
+      border-radius: 12px;
+      background: rgba(167,139,250,.1);
+      border: 1px solid rgba(167,139,250,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary-lt);
+    }
+
+    .edu-degree { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .edu-school { font-size: .88rem; color: var(--primary-lt); margin-top: 4px; }
+    .edu-meta   { font-size: .83rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── Footer ──────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .footer-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .83rem;
+      color: var(--muted);
+    }
+
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer-links a { font-size: .875rem; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: .78rem; color: var(--subtle); }
+
+    .visit-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .visit-counter span { color: var(--muted); }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-portrait { display: none; }
+      .hero-contacts, .hero-ctas { justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">&lt;tc /&gt;</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <div style="margin-left:auto">
+      <a class="btn btn-outline" href="resume/tomascruz.pdf" download style="padding:8px 18px;font-size:.82rem;">↓ Resume</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">whoami</p>
+      <h1 class="hero-name">Tomas Cruz</h1>
+      <p class="hero-title">Sr. Cloud Engineer &nbsp;·&nbsp; AWS GovCloud &amp; Azure</p>
+      <p class="hero-summary">
+        Cloud Engineer with 10+ years of expertise architecting secure, automated, and cost-optimized infrastructure on AWS and Azure. Proven leader in cloud migrations, Infrastructure-as-Code platforms, and event-driven automation across regulated environments including AWS GovCloud.
+      </p>
+      <div class="hero-contacts">
+        <a href="tel:+15043385009" class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          504.338.5009
+        </a>
+        <a href="mailto:lawilsada@gmail.com" class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          lawilsada@gmail.com
+        </a>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Harvey, LA · Remote-friendly
+        </span>
+        <a href="https://github.com/tcruz504" class="chip" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          tcruz504
+        </a>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#experience">View Experience</a>
+        <a class="btn btn-outline" href="resume/tomascruz.pdf" download>↓ Download Resume</a>
+      </div>
+    </div>
+
+    <div class="hero-portrait">
+      <div class="portrait-glow"></div>
+      <div class="portrait-ring"></div>
+      <div class="portrait-img">
+        <img src="tomascruz.png" alt="Tomas Cruz — Cloud Engineer" />
+      </div>
+      <div class="open-badge">
+        <div class="dot-pulse"></div>
+        Open to Work
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ─────────────────────────────────────── -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">11</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Cloud Platforms</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Project Highlights</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SKILLS ─────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Technical Arsenal</p>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-cat">Cloud Platforms</div>
+        <div class="tag-list">
+          <span class="tag tag-aws">AWS GovCloud</span>
+          <span class="tag tag-aws">AWS Commercial</span>
+          <span class="tag tag-azure">Microsoft Azure</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">IaC &amp; Automation</div>
+        <div class="tag-list">
+          <span class="tag tag-default">Terraform</span>
+          <span class="tag tag-default">CloudFormation</span>
+          <span class="tag tag-default">AWS CDK</span>
+          <span class="tag tag-default">Ansible</span>
+          <span class="tag tag-default">Boto3</span>
+          <span class="tag tag-neutral">AWS CLI</span>
+          <span class="tag tag-neutral">Azure CLI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Scripting</div>
+        <div class="tag-list">
+          <span class="tag tag-cyan">Python</span>
+          <span class="tag tag-cyan">Bash</span>
+          <span class="tag tag-cyan">PowerShell</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">DevOps &amp; CI/CD</div>
+        <div class="tag-list">
+          <span class="tag tag-default">GitHub Actions</span>
+          <span class="tag tag-default">GitLab CI</span>
+          <span class="tag tag-aws">CodeDeploy</span>
+          <span class="tag tag-azure">Azure DevOps</span>
+          <span class="tag tag-neutral">Bitbucket</span>
+          <span class="tag tag-neutral">Git</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Monitoring &amp; Security</div>
+        <div class="tag-list">
+          <span class="tag tag-aws">CloudWatch</span>
+          <span class="tag tag-aws">CloudTrail</span>
+          <span class="tag tag-aws">Security Hub</span>
+          <span class="tag tag-azure">Azure Monitor</span>
+          <span class="tag tag-neutral">Splunk</span>
+          <span class="tag tag-neutral">Dynatrace</span>
+          <span class="tag tag-neutral">Wiz</span>
+          <span class="tag tag-neutral">Delinea</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Core AWS Services</div>
+        <div class="tag-list">
+          <span class="tag tag-aws">Lambda</span>
+          <span class="tag tag-aws">EC2</span>
+          <span class="tag tag-aws">S3</span>
+          <span class="tag tag-aws">CloudFront</span>
+          <span class="tag tag-aws">Route53</span>
+          <span class="tag tag-aws">API Gateway</span>
+          <span class="tag tag-aws">DynamoDB</span>
+          <span class="tag tag-aws">RDS</span>
+          <span class="tag tag-aws">IAM</span>
+          <span class="tag tag-aws">EventBridge</span>
+          <span class="tag tag-aws">ECS</span>
+          <span class="tag tag-aws">Systems Manager</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Azure Services</div>
+        <div class="tag-list">
+          <span class="tag tag-azure">Entra ID (AD)</span>
+          <span class="tag tag-azure">Azure Functions</span>
+          <span class="tag tag-azure">VNets</span>
+          <span class="tag tag-azure">Event Hubs</span>
+          <span class="tag tag-azure">Service Bus</span>
+          <span class="tag tag-azure">Storage Accounts</span>
+          <span class="tag tag-azure">App Registrations</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Virtualization &amp; OS</div>
+        <div class="tag-list">
+          <span class="tag tag-neutral">VMware vSphere</span>
+          <span class="tag tag-neutral">Citrix</span>
+          <span class="tag tag-neutral">Amazon Linux</span>
+          <span class="tag tag-neutral">RHEL</span>
+          <span class="tag tag-neutral">Windows Server</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <p class="section-label">Core Competencies</p>
+      <div class="comp-grid" style="margin-top:16px">
+        <div class="comp-item">Cloud Infrastructure Architecture (AWS &amp; Azure)</div>
+        <div class="comp-item">Infrastructure-as-Code (Terraform, CFN, CDK)</div>
+        <div class="comp-item">DevOps Automation &amp; CI/CD Pipelines</div>
+        <div class="comp-item">Cloud Security, Compliance &amp; Cost Optimization</div>
+        <div class="comp-item">Serverless &amp; Event-Driven Architecture</div>
+        <div class="comp-item">Hybrid &amp; Multi-Cloud Integration</div>
+        <div class="comp-item">Cloud Migration &amp; Modernization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ────────────────────────────── -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications <span style="font-size:1.1rem;opacity:.45;font-weight:400">(11)</span></h2>
+
+    <div class="certs-block">
+      <div class="vendor-heading">
+        <span class="vendor-badge vb-aws">AWS</span>
+        Amazon Web Services — 7 Certifications
+      </div>
+      <div class="cert-row">
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/15f49e71-0c2a-465d-976e-ccfcac61a412" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>Solutions Architect – Professional</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/8b907f70-e654-48fb-a5c5-2cfec732e4bf" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>Solutions Architect – Associate</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/9489a3a3-3a20-4466-b636-5fb594cb8bbb" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>Developer Associate</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/68813b5d-61d9-4b59-b4c8-86024cb51f5b" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>SysOps Administrator Associate</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/16ce8d2c-b8a3-4446-a9da-92e707cc2bdc" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>Security – Specialty</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/912761ad-1f70-4a46-b751-e9098081fe7f" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>AI Practitioner</a>
+        <a class="cert-pill cp-aws" href="https://www.credly.com/badges/706ac12b-f259-45f1-9254-64696a99484c" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-aws">AWS</div>Cloud Practitioner</a>
+      </div>
+    </div>
+
+    <div class="certs-block">
+      <div class="vendor-heading">
+        <span class="vendor-badge vb-hashi">HashiCorp</span>
+        HashiCorp — 1 Certification
+      </div>
+      <div class="cert-row">
+        <a class="cert-pill cp-hashi" href="https://www.credly.com/badges/5e027206-06f0-4622-b987-20c232e80192" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-hashi">HCP</div>Terraform Associate</a>
+      </div>
+    </div>
+
+    <div class="certs-block">
+      <div class="vendor-heading">
+        <span class="vendor-badge vb-azure">Microsoft</span>
+        Microsoft Azure — 3 Certifications
+      </div>
+      <div class="cert-row">
+        <a class="cert-pill cp-azure" href="https://www.credly.com/badges/62437693-5311-49dd-835b-fe4f9d45b6e7" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-azure">AZ</div>Administrator Associate (AZ-104)</a>
+        <div class="cert-pill cp-azure"><div class="cert-icon ci-azure">AZ</div>Developer Associate (AZ-204)</div>
+        <a class="cert-pill cp-azure" href="https://www.credly.com/badges/9d668b17-b148-47d9-8cf3-3ca98c9f0ab3" target="_blank" rel="noopener noreferrer"><div class="cert-icon ci-azure">AZ</div>Fundamentals (AZ-900)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Sr. Cloud Engineer</div>
+            <div class="tl-company">Smartronix (SMX) · Remote</div>
+          </div>
+          <span class="tl-period">Feb 2022 – Present</span>
+        </div>
+        <ul class="tl-bullets">
+          <li>Architect and deploy automation pipelines using Terraform, Python, Lambda, and EventBridge to enhance cloud security posture and operational efficiency for the State of Massachusetts MMIS.</li>
+          <li>Implemented Dynatrace monitoring with custom DQL dashboards for MA MMIS and MassHealth POSC — configured AWS integrations (EC2, S3, EFS) and Control-M extensions for batch job visibility.</li>
+          <li>Developed serverless applications processing GitHub Dependabot alerts and AWS Security Hub findings, auto-creating Jira tickets and tracking remediation via DynamoDB for MA PFML.</li>
+          <li>Designed end-to-end VM provisioning automation using Terraform, VMware vSphere, Python, and Ansible for dynamic template-based deployments for MA Trial Courts (MATC).</li>
+          <li>Engineered hybrid Windows CA and AWS infrastructure automation (PowerShell / S3 / CloudFront / IAM) to synchronize and distribute Certificate Revocation Lists from on-premises servers for MATC.</li>
+          <li>Authored reusable Bash and Python utilities to streamline resource provisioning, configuration management, and environment cleanup across dev/test/prod landscapes.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Lead Cloud Engineer</div>
+            <div class="tl-company">HII / Alion Science · Remote</div>
+          </div>
+          <span class="tl-period">Feb 2021 – Feb 2022</span>
+        </div>
+        <ul class="tl-bullets">
+          <li>Orchestrated migration of Koha library platform to AWS (EC2 + RDS MySQL) using CloudFormation, achieving zero data loss and minimal disruption for US Army Pacific (USARPAC, Hawaii).</li>
+          <li>Delivered 40% reduction in non-production infrastructure costs via Lambda-based EC2/RDS scheduling automation using Python and Boto3.</li>
+          <li>Designed IaC pipeline to provision secure AWS GovCloud tenant environments for AFSOC, ensuring compliance and accelerating deployment cycles.</li>
+          <li>Architected cross-region ECS/ALB → Route53 synchronization for zero-downtime deployments across GovCloud/Commercial boundary for the CMS project.</li>
+          <li>Developed automated cost reporting using Boto3 CUR API → Teams webhook for management budget tracking and forecasting.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Cloud Operations Engineer III</div>
+            <div class="tl-company">DXC Technology · Remote</div>
+          </div>
+          <span class="tl-period">Mar 2018 – Mar 2021</span>
+        </div>
+        <ul class="tl-bullets">
+          <li>Provided comprehensive AWS and Azure infrastructure support for multiple state Medicaid programs (MS MMIS, Virginia Vaxix, Maine OMS) managing mission-critical healthcare applications.</li>
+          <li>Managed complex cloud networking — VPCs, VNets, subnets, route tables, ELBs, security groups, and NACLs across multi-region deployments.</li>
+          <li>Delivered IaC solutions using Terraform and CloudFormation for consistent, version-controlled infrastructure deployments.</li>
+          <li>Administered Azure AD (Entra ID) — user provisioning, group management, conditional access policies, and IAM configurations for secure access control.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Platform Engineer II</div>
+            <div class="tl-company">Cox Automotive / Dealertrack · Metairie, LA</div>
+          </div>
+          <span class="tl-period">Mar 2012 – Mar 2018</span>
+        </div>
+        <ul class="tl-bullets">
+          <li>Managed enterprise VMware vSphere environment hosting 300+ VMs across dev/test/staging/prod.</li>
+          <li>Led AWS cloud migration using Server Migration Service — executing phased migrations with minimal business disruption.</li>
+          <li>Deployed Ansible for enterprise-wide configuration management and automated patching, reducing manual effort by 60% while improving compliance.</li>
+          <li>Integrated Splunk Cloud for centralized logging and analytics with custom dashboards for comprehensive infrastructure monitoring.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ───────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Featured Work</p>
+    <h2 class="section-title">Project Highlights</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-name">Serverless Security &amp; Compliance Automation</div>
+        <div class="project-desc">Event-driven pipeline routing GitHub Dependabot alerts and AWS Security Hub findings through API Gateway → Lambda → EventBridge to auto-create Jira tickets with DynamoDB audit trails. Built for MA PFML.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">Security Hub</span>
+          <span class="tag tag-aws">Lambda</span>
+          <span class="tag tag-aws">EventBridge</span>
+          <span class="tag tag-aws">DynamoDB</span>
+          <span class="tag tag-neutral">Jira</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-name">Cross-Region Service Discovery for Containerized APIs</div>
+        <div class="project-desc">Automated DNS synchronization between AWS GovCloud (ECS/ALB) and Commercial regions via Lambda, guaranteeing zero-downtime deployments in a segmented cloud architecture. Built for CMS.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">ECS</span>
+          <span class="tag tag-aws">Route53</span>
+          <span class="tag tag-aws">Lambda</span>
+          <span class="tag tag-aws">EventBridge</span>
+          <span class="tag tag-aws">GovCloud</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-name">AI-Driven Network Provisioning Chatbot</div>
+        <div class="project-desc">Serverless AI bot integrated with Microsoft Teams using Amazon Q Developer, allowing engineering teams to query Infoblox IPAM APIs to dynamically allocate CIDR ranges for AWS environments. Deployed via Terraform.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">Amazon Q</span>
+          <span class="tag tag-aws">Lambda</span>
+          <span class="tag tag-aws">Secrets Manager</span>
+          <span class="tag tag-default">Terraform</span>
+          <span class="tag tag-neutral">MS Teams</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-name">Full-Stack VM Provisioning Automation</div>
+        <div class="project-desc">End-to-end IaC workflow using Terraform + VMware vSphere + Python + Ansible to dynamically provision and configure VMs from templates based on user-defined parameters. Built for MA Trial Courts.</div>
+        <div class="project-tags">
+          <span class="tag tag-default">Terraform</span>
+          <span class="tag tag-cyan">Python</span>
+          <span class="tag tag-default">Ansible</span>
+          <span class="tag tag-neutral">VMware vSphere</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-name">Cloud Cost Optimization Engine</div>
+        <div class="project-desc">Lambda-based scheduling automation for non-production EC2 and RDS resources using Python and Boto3, reducing associated infrastructure costs by 40% across AFSOC programs.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">Lambda</span>
+          <span class="tag tag-aws">EC2</span>
+          <span class="tag tag-aws">RDS</span>
+          <span class="tag tag-cyan">Python</span>
+          <span class="tag tag-default">Boto3</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-name">Secure Multi-Tenant GovCloud Platform</div>
+        <div class="project-desc">IaC pipeline (CloudFormation) for provisioning compliant AWS GovCloud tenant environments for four AFSOC tenants — standardizing and accelerating secure infrastructure deployments with DoD compliance.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">GovCloud</span>
+          <span class="tag tag-default">CloudFormation</span>
+          <span class="tag tag-aws">IAM</span>
+          <span class="tag tag-aws">VPC</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">07</div>
+        <div class="project-name">Hybrid Cloud Certificate Authority Sync</div>
+        <div class="project-desc">Automation using PowerShell Task Scheduler, S3, CloudFront, and IAM to synchronize and distribute Certificate Revocation Lists from on-premises Windows CA servers to hybrid AWS infrastructure for MATC.</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">S3</span>
+          <span class="tag tag-aws">CloudFront</span>
+          <span class="tag tag-aws">IAM</span>
+          <span class="tag tag-cyan">PowerShell</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">08</div>
+        <div class="project-name">Legacy Application Cloud Migration</div>
+        <div class="project-desc">Complete lift-and-shift migration of the Koha library system to AWS (EC2/RDS MySQL) using CloudFormation IaC, achieving zero data loss and minimal service disruption for US Army Pacific (USARPAC).</div>
+        <div class="project-tags">
+          <span class="tag tag-aws">EC2</span>
+          <span class="tag tag-aws">RDS</span>
+          <span class="tag tag-default">CloudFormation</span>
+          <span class="tag tag-aws">ELB</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ──────────────────────────────────── -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-card">
+      <div class="edu-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-degree">Bachelor of Science — Computer Systems Technology</div>
+        <div class="edu-school">Tulane University · New Orleans, Louisiana</div>
+        <div class="edu-meta">Graduated May 2012</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-name">Tomas Cruz</div>
+        <div class="footer-status">
+          <div class="dot-pulse"></div>
+          Open to roles &amp; projects · Harvey, LA · Remote-friendly
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+15043385009">504.338.5009</a>
+        <a href="mailto:lawilsada@gmail.com">lawilsada@gmail.com</a>
+        <a href="https://github.com/tcruz504" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume/tomascruz.pdf" download>Download Resume</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Tomas Cruz · tomascruz.info · Built on AWS</span>
+      <div class="visit-counter">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        visits: <span id="visits">—</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const API_BASE = "REPLACE_WITH_API_URL";
+
+  (async () => {
+    const el = document.getElementById('visits');
+    try {
+      const path = location.pathname || '/';
+      const r = await fetch(`${API_BASE}/visits?path=${encodeURIComponent(path)}`);
+      const d = await r.json();
+      el.textContent = d.count?.toLocaleString() ?? '—';
+    } catch {
+      el.textContent = '—';
+    }
+  })();
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting)
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+    });
+  }, { threshold: 0.3, rootMargin: '-64px 0px 0px 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
