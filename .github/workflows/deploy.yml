@@ -24,9 +24,6 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
-      - name: Inject visit counter API URL
-        run: sed -i 's|REPLACE_WITH_API_URL|${{ secrets.API_BASE_URL }}|g' index.html
-
       - name: Sync files to S3
         run: |
           aws s3 sync . s3://${{ secrets.S3_BUCKET }} \

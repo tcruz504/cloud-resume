@@ -1262,13 +1262,11 @@
 </footer>
 
 <script>
-  const API_BASE = "REPLACE_WITH_API_URL";
-
   (async () => {
     const el = document.getElementById('visits');
     try {
       const path = location.pathname || '/';
-      const r = await fetch(`${API_BASE}/visits?path=${encodeURIComponent(path)}`);
+      const r = await fetch(`/api/visits?path=${encodeURIComponent(path)}`);
       const d = await r.json();
       el.textContent = d.count?.toLocaleString() ?? '—';
     } catch {
